@@ -11,7 +11,7 @@ export function Avatar({ member, size = 'md', className = '' }) {
 
   return (
     <div
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F5F6F8] font-semibold text-[#111111] ${sizes[size]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--border-primary)] bg-[var(--surface-secondary)] font-semibold text-[var(--text-primary)] ${sizes[size]} ${className}`}
       aria-label={member?.name || 'Member avatar'}
     >
       {initials}

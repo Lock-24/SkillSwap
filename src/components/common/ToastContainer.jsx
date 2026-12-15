@@ -19,23 +19,23 @@ export function ToastContainer() {
         return (
           <div
             key={toast.id}
-            className="animate-scale-in flex items-start gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-lg shadow-black/5"
+            className="animate-scale-in flex items-start gap-3 rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-solid)] p-4 text-[var(--text-primary)] shadow-xl"
             role="alert"
           >
             {isSuccess ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
             ) : isError ? (
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
             ) : (
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#6D28D9]" />
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" />
             )}
-            <p className="flex-1 text-sm font-medium leading-snug text-[#111111]">
+            <p className="flex-1 text-sm font-medium leading-snug text-[var(--text-primary)]">
               {toast.message}
             </p>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="rounded-full p-1 text-[#6B7280] transition hover:bg-[#F5F6F8] hover:text-[#111111]"
+              className="rounded-full p-1 text-[var(--text-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" />

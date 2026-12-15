@@ -90,17 +90,20 @@ export function MarketplacePage() {
   return (
     <div className="space-y-6">
       {/* Compact Filter Bar */}
-      <div className="rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:p-5">
+      <div
+        className="rounded-2xl border border-[var(--border-primary)] p-4 backdrop-blur-md sm:p-5"
+        style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
+      >
         <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by skill title or mentor name..."
               aria-label="Search skills or mentors"
-              className="w-full rounded-full border border-[#E5E7EB] bg-white py-2.5 pl-10 pr-4 text-sm text-[#111111] placeholder-[#6B7280] transition focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10"
+              className="w-full rounded-full border border-[var(--border-primary)] bg-[var(--input-bg)] py-2.5 pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder-[var(--text-secondary)] transition focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
             />
           </div>
 
@@ -112,7 +115,7 @@ export function MarketplacePage() {
                 if (searchParams.has('category')) setSearchParams({});
               }}
               aria-label="Filter by category"
-              className="w-full rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111111] transition focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10"
+              className="w-full rounded-full border border-[var(--border-primary)] bg-[var(--input-bg)] px-4 py-2.5 text-sm text-[var(--text-primary)] transition focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
             >
               <option value="All">All Categories</option>
               {CATEGORIES.map((cat) => (
@@ -128,7 +131,7 @@ export function MarketplacePage() {
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value)}
               aria-label="Filter by skill level"
-              className="w-full rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111111] transition focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10"
+              className="w-full rounded-full border border-[var(--border-primary)] bg-[var(--input-bg)] px-4 py-2.5 text-sm text-[var(--text-primary)] transition focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
             >
               <option value="All">All Levels</option>
               {SKILL_LEVELS.map((lvl) => (
@@ -144,7 +147,7 @@ export function MarketplacePage() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               aria-label="Sort skill offers"
-              className="w-full rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111111] transition focus:border-[#111111] focus:outline-none focus:ring-2 focus:ring-[#111111]/10"
+              className="w-full rounded-full border border-[var(--border-primary)] bg-[var(--input-bg)] px-4 py-2.5 text-sm text-[var(--text-primary)] transition focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
             >
               <option value="highest-rated">Highest Rated</option>
               <option value="rating-asc">Lowest Rated</option>
@@ -154,17 +157,17 @@ export function MarketplacePage() {
           </div>
         </div>
 
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280]">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
           <span className="flex items-center gap-1.5">
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            Showing <strong className="text-[#111111]">{filteredOffers.length}</strong> of{' '}
+            Showing <strong className="text-[var(--text-primary)]">{filteredOffers.length}</strong> of{' '}
             {offers.length} skill offers
           </span>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={clearAllFilters}
-              className="inline-flex items-center gap-1 font-medium text-[#111111] hover:underline"
+              className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline"
             >
               <FilterX className="h-3.5 w-3.5" />
               <span>Clear all filters</span>
@@ -183,7 +186,7 @@ export function MarketplacePage() {
             <button
               type="button"
               onClick={clearAllFilters}
-              className="rounded-full bg-[#111111] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#262626]"
+              className="rounded-full bg-[var(--btn-primary-bg)] px-5 py-2.5 text-sm font-medium text-[var(--btn-primary-text)] hover:bg-[var(--btn-primary-hover)]"
             >
               Clear All Filters
             </button>
@@ -210,66 +213,69 @@ export function MarketplacePage() {
                     setActiveOfferId(offer.id);
                   }
                 }}
-                className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#111111]/35 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#111111]/20"
+                className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[#6B7280]">{offer.category}</span>
+                    <span className="text-xs font-medium text-[var(--text-secondary)]">
+                      {offer.category}
+                    </span>
                     <div className="flex items-center gap-1.5">
                       <StatusBadge label={offer.level} />
                       {isFullyBooked && <StatusBadge label="Fully Booked" />}
                     </div>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-semibold tracking-tight text-[#111111] group-hover:underline">
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight text-[var(--text-primary)] group-hover:underline">
                     {offer.title}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#6B7280]">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {offer.description}
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#E5E7EB] pt-4">
+                <div className="mt-6 border-t border-[var(--border-primary)] pt-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <Avatar member={mentor} size="sm" />
                       <div>
-                        <p className="text-xs font-semibold text-[#111111]">
+                        <p className="text-xs font-semibold text-[var(--text-primary)]">
                           {mentor?.name}
                           {isOwnOffer && (
-                            <span className="ml-1.5 text-[10px] font-medium text-[#6D28D9]">
+                            <span className="ml-1.5 text-[10px] font-medium text-[var(--accent)]">
                               (You)
                             </span>
                           )}
                         </p>
-                        <p className="text-[11px] text-[#6B7280]">
+                        <p className="text-[11px] text-[var(--text-secondary)]">
                           {openSlots} {openSlots === 1 ? 'open slot' : 'open slots'}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1 text-xs font-medium text-[#111111]">
-                      <Star className="h-3.5 w-3.5 fill-[#111111] text-[#111111]" />
+                    <div className="flex items-center gap-1 text-xs font-medium text-[var(--text-primary)]">
+                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                       <span>{ratingCount > 0 ? averageRating : 'New'}</span>
                       {ratingCount > 0 && (
-                        <span className="text-[#6B7280]">({ratingCount})</span>
+                        <span className="text-[var(--text-secondary)]">({ratingCount})</span>
                       )}
                     </div>
                   </div>
 
                   <div className="mt-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3 text-xs text-[#6B7280]">
+                    <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
                       <span className="flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5" />
                         {offer.duration} min
                       </span>
-                      <span className="flex items-center gap-1 font-semibold text-[#6D28D9]">
+                      <span className="flex items-center gap-1 font-semibold text-[var(--accent)]">
                         <Coins className="h-3.5 w-3.5" />
                         {offer.creditCost} {offer.creditCost === 1 ? 'credit' : 'credits'}
                       </span>
                     </div>
 
-                    <span className="rounded-full border border-[#E5E7EB] bg-[#F8F9FB] px-3.5 py-1.5 text-xs font-medium text-[#111111] transition group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white">
+                    <span className="rounded-full border border-[var(--border-primary)] bg-[var(--surface-secondary)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition group-hover:border-transparent group-hover:bg-[var(--btn-primary-bg)] group-hover:text-[var(--btn-primary-text)]">
                       {isFullyBooked ? 'View Slots' : 'View & Book'}
                     </span>
                   </div>

@@ -1,19 +1,20 @@
 const STATUS_STYLES = {
-  Booked: 'bg-[#F5F6F8] text-[#111111] border-[#E5E7EB]',
-  Completed: 'bg-emerald-50/80 text-emerald-700 border-emerald-200/80',
-  Cancelled: 'bg-rose-50/80 text-rose-700 border-rose-200/80',
-  Beginner: 'bg-[#F8F9FB] text-[#6B7280] border-[#E5E7EB]',
-  Intermediate: 'bg-[#F5F6F8] text-[#111111] border-[#E5E7EB]',
-  Advanced: 'bg-[#111111] text-white border-[#111111]',
-  booking: 'bg-rose-50/80 text-rose-700 border-rose-200/80',
-  refund: 'bg-amber-50/80 text-amber-700 border-amber-200/80',
-  earning: 'bg-emerald-50/80 text-emerald-700 border-emerald-200/80',
-  'Fully Booked': 'bg-[#F5F6F8] text-[#6B7280] border-[#E5E7EB]',
+  Booked: 'bg-[var(--surface-secondary)] text-[var(--text-primary)] border-[var(--border-primary)]',
+  Completed: 'bg-emerald-500/12 text-emerald-500 border-emerald-500/25',
+  Cancelled: 'bg-rose-500/12 text-rose-500 border-rose-500/25',
+  Beginner: 'bg-[var(--surface-secondary)] text-[var(--text-secondary)] border-[var(--border-primary)]',
+  Intermediate: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/25',
+  Advanced: 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border-transparent',
+  booking: 'bg-rose-500/12 text-rose-500 border-rose-500/25',
+  refund: 'bg-amber-500/12 text-amber-500 border-amber-500/25',
+  earning: 'bg-emerald-500/12 text-emerald-500 border-emerald-500/25',
+  'Fully Booked': 'bg-[var(--surface-secondary)] text-[var(--text-muted)] border-[var(--border-primary)]',
 };
 
 export function StatusBadge({ label, variant, className = '' }) {
   const style =
-    STATUS_STYLES[variant || label] || 'bg-[#F5F6F8] text-[#6B7280] border-[#E5E7EB]';
+    STATUS_STYLES[variant || label] ||
+    'bg-[var(--surface-secondary)] text-[var(--text-secondary)] border-[var(--border-primary)]';
 
   return (
     <span

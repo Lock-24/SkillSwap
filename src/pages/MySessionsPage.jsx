@@ -75,7 +75,10 @@ export function MySessionsPage() {
   return (
     <div className="space-y-6">
       {/* Segmented Tabs */}
-      <div className="inline-flex flex-wrap gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F5F6F8] p-1.5">
+      <div
+        className="inline-flex flex-wrap gap-1.5 rounded-full border border-[var(--border-primary)] p-1.5 backdrop-blur-md"
+        style={{ backgroundColor: 'var(--surface-primary)' }}
+      >
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -85,16 +88,16 @@ export function MySessionsPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition sm:text-sm ${
                 isActive
-                  ? 'bg-white text-[#111111] shadow-xs'
-                  : 'text-[#6B7280] hover:text-[#111111]'
+                  ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`rounded-full px-2 py-0.5 text-[11px] ${
                   isActive
-                    ? 'bg-[#F5F6F8] text-[#111111]'
-                    : 'bg-white/70 text-[#6B7280]'
+                    ? 'bg-black/15 text-current'
+                    : 'bg-[var(--surface-secondary)] text-[var(--text-secondary)]'
                 }`}
               >
                 {counts[tab.id]}
@@ -132,7 +135,7 @@ export function MySessionsPage() {
             activeTab === SESSION_STATUS.BOOKED && (
               <Link
                 to="/marketplace"
-                className="inline-flex items-center rounded-full bg-[#111111] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#262626]"
+                className="inline-flex items-center rounded-full bg-[var(--btn-primary-bg)] px-5 py-2.5 text-sm font-medium text-[var(--btn-primary-text)] hover:bg-[var(--btn-primary-hover)]"
               >
                 Explore Marketplace
               </Link>
@@ -150,15 +153,16 @@ export function MySessionsPage() {
             return (
               <div
                 key={session.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-6"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+                style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                      <span className="font-mono text-[11px] font-medium text-[var(--text-secondary)]">
                         {session.id}
                       </span>
-                      <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#111111]">
+                      <h3 className="mt-1 text-lg font-semibold tracking-tight text-[var(--text-primary)]">
                         {offer?.title || 'Skill Session'}
                       </h3>
                     </div>
@@ -168,28 +172,31 @@ export function MySessionsPage() {
                   <div className="mt-4 flex items-center gap-3">
                     <Avatar member={mentor} size="sm" />
                     <div>
-                      <p className="text-sm font-semibold text-[#111111]">{mentor?.name}</p>
-                      <p className="text-xs text-[#6B7280]">{offer?.category}</p>
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">
+                        {mentor?.name}
+                      </p>
+                      <p className="text-xs text-[var(--text-secondary)]">{offer?.category}</p>
                     </div>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-3.5 text-xs">
-                    <div className="flex items-center gap-1.5 text-[#111111]">
-                      <Calendar className="h-3.5 w-3.5 text-[#6B7280]" />
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--surface-secondary)] p-3.5 text-xs">
+                    <div className="flex items-center gap-1.5 text-[var(--text-primary)]">
+                      <Calendar className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                       <span>{formatDate(session.startTime)}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[#111111]">
-                      <Clock className="h-3.5 w-3.5 text-[#6B7280]" />
+                    <div className="flex items-center gap-1.5 text-[var(--text-primary)]">
+                      <Clock className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
                       <span>{formatTimeRange(session.startTime, session.endTime)}</span>
                     </div>
-                    <div className="text-[#6B7280]">
-                      Duration: <strong className="text-[#111111]">{session.duration} min</strong>
+                    <div className="text-[var(--text-secondary)]">
+                      Duration:{' '}
+                      <strong className="text-[var(--text-primary)]">{session.duration} min</strong>
                     </div>
-                    <div className="flex items-center gap-1 text-[#6B7280]">
-                      <Coins className="h-3.5 w-3.5 text-[#6D28D9]" />
+                    <div className="flex items-center gap-1 text-[var(--text-secondary)]">
+                      <Coins className="h-3.5 w-3.5 text-[var(--accent)]" />
                       <span>
                         Spent:{' '}
-                        <strong className="text-[#111111]">
+                        <strong className="text-[var(--text-primary)]">
                           {session.credits} {session.credits === 1 ? 'credit' : 'credits'}
                         </strong>
                       </span>
@@ -198,16 +205,16 @@ export function MySessionsPage() {
                 </div>
 
                 {/* Action Footer */}
-                <div className="mt-4 border-t border-[#E5E7EB] pt-4">
+                <div className="mt-4 border-t border-[var(--border-primary)] pt-4">
                   {session.status === SESSION_STATUS.BOOKED && (
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-medium text-[#6B7280]">
+                      <span className="text-xs font-medium text-[var(--text-secondary)]">
                         {remaining.formatted}
                       </span>
                       <button
                         type="button"
                         onClick={() => setCancelTarget(session)}
-                        className="rounded-full border border-rose-200 bg-rose-50 px-4 py-1.5 text-xs font-medium text-rose-600 transition hover:bg-rose-100"
+                        className="rounded-full border border-rose-500/30 bg-rose-500/10 px-4 py-1.5 text-xs font-medium text-rose-500 transition hover:bg-rose-500/20"
                       >
                         Cancel Booking
                       </button>
@@ -216,8 +223,8 @@ export function MySessionsPage() {
 
                   {session.status === SESSION_STATUS.CANCELLED && (
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#6B7280]">Refund processed</span>
-                      <span className="font-semibold text-emerald-600">
+                      <span className="text-[var(--text-secondary)]">Refund processed</span>
+                      <span className="font-semibold text-emerald-500">
                         +{session.refundAmount ?? 0}{' '}
                         {session.refundAmount === 1 ? 'credit' : 'credits'}
                       </span>
@@ -228,12 +235,12 @@ export function MySessionsPage() {
                     <div>
                       {session.rating ? (
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-medium text-[#6B7280]">
+                          <span className="text-xs font-medium text-[var(--text-secondary)]">
                             Your Rating
                           </span>
                           <div className="flex items-center gap-2">
                             <StarRating value={session.rating} />
-                            <span className="text-xs font-semibold text-[#111111]">
+                            <span className="text-xs font-semibold text-[var(--text-primary)]">
                               {session.rating}/5
                             </span>
                           </div>
@@ -241,7 +248,7 @@ export function MySessionsPage() {
                       ) : (
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-medium text-[#111111]">
+                            <span className="text-xs font-medium text-[var(--text-primary)]">
                               Rate mentor:
                             </span>
                             <StarRating
@@ -259,7 +266,7 @@ export function MySessionsPage() {
                             onClick={() => {
                               rateSession({ sessionId: session.id, stars: selectedStars });
                             }}
-                            className="rounded-full bg-[#111111] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#262626] disabled:cursor-not-allowed disabled:bg-[#E5E7EB] disabled:text-[#6B7280]"
+                            className="rounded-full bg-[var(--btn-primary-bg)] px-4 py-1.5 text-xs font-medium text-[var(--btn-primary-text)] transition hover:bg-[var(--btn-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45"
                           >
                             Submit Rating
                           </button>
@@ -289,26 +296,28 @@ export function MySessionsPage() {
         }}
       >
         {cancelTarget && refundPreview && (
-          <div className="space-y-1.5 rounded-2xl border border-[#E5E7EB] bg-[#F8F9FB] p-4 text-xs">
+          <div className="space-y-1.5 rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-secondary)] p-4 text-xs">
             <div className="flex justify-between">
-              <span className="text-[#6B7280]">Original Cost</span>
-              <span className="font-semibold text-[#111111]">
+              <span className="text-[var(--text-secondary)]">Original Cost</span>
+              <span className="font-semibold text-[var(--text-primary)]">
                 {cancelTarget.credits} credits
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#6B7280]">Refund Rule</span>
-              <span className="font-semibold text-[#111111]">
+              <span className="text-[var(--text-secondary)]">Refund Rule</span>
+              <span className="font-semibold text-[var(--text-primary)]">
                 {refundPreview.percentage}%
               </span>
             </div>
-            <div className="flex justify-between border-t border-[#E5E7EB] pt-1.5">
-              <span className="text-[#6B7280]">Refund Amount</span>
-              <span className="font-semibold text-emerald-600">
+            <div className="flex justify-between border-t border-[var(--border-primary)] pt-1.5">
+              <span className="text-[var(--text-secondary)]">Refund Amount</span>
+              <span className="font-semibold text-emerald-500">
                 +{refundPreview.amount} {refundPreview.amount === 1 ? 'credit' : 'credits'}
               </span>
             </div>
-            <p className="pt-1 text-[11px] text-[#6B7280]">{refundPreview.reason}</p>
+            <p className="pt-1 text-[11px] text-[var(--text-secondary)]">
+              {refundPreview.reason}
+            </p>
           </div>
         )}
       </ConfirmDialog>

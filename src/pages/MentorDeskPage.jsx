@@ -162,13 +162,16 @@ export function MentorDeskPage() {
           return (
             <div
               key={item.label}
-              className="rounded-2xl border border-[#E5E7EB] bg-white p-5"
+              className="rounded-2xl border border-[var(--border-primary)] p-5 backdrop-blur-md"
+              style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
             >
-              <Icon className="h-4 w-4 text-[#6B7280]" strokeWidth={1.75} />
-              <p className="mt-4 text-3xl font-normal tracking-tight text-[#111111]">
+              <Icon className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.75} />
+              <p className="mt-4 text-3xl font-normal tracking-tight text-[var(--text-primary)]">
                 {item.value}
               </p>
-              <p className="mt-1 text-xs font-medium text-[#6B7280]">{item.label}</p>
+              <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
+                {item.label}
+              </p>
             </div>
           );
         })}
@@ -176,12 +179,16 @@ export function MentorDeskPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Create Skill Offer */}
-        <section className="rounded-2xl border border-[#E5E7EB] bg-white p-6 lg:col-span-6">
-          <h2 className="text-lg font-semibold tracking-tight text-[#111111]">
+        <section
+          className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md lg:col-span-6"
+          style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
+        >
+          <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
             Create Skill Offer
           </h2>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            Publish a new skill session as <strong className="text-[#111111]">{currentMember.name}</strong>. Costs must be
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            Publish a new skill session as{' '}
+            <strong className="text-[var(--text-primary)]">{currentMember.name}</strong>. Costs must be
             between {APP_CONFIG.MIN_CREDIT_COST} and {APP_CONFIG.MAX_CREDIT_COST} credits.
           </p>
 
@@ -189,7 +196,7 @@ export function MentorDeskPage() {
             <div>
               <label
                 htmlFor="offer-title"
-                className="block text-xs font-medium text-[#111111]"
+                className="block text-xs font-medium text-[var(--text-primary)]"
               >
                 Skill Title
               </label>
@@ -199,10 +206,10 @@ export function MentorDeskPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Next.js App Router Workshop"
-                className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#111111] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
               />
               {formErrors.title && (
-                <p className="mt-1 text-xs font-medium text-rose-600">{formErrors.title}</p>
+                <p className="mt-1 text-xs font-medium text-rose-500">{formErrors.title}</p>
               )}
             </div>
 
@@ -210,7 +217,7 @@ export function MentorDeskPage() {
               <div>
                 <label
                   htmlFor="offer-category"
-                  className="block text-xs font-medium text-[#111111]"
+                  className="block text-xs font-medium text-[var(--text-primary)]"
                 >
                   Category
                 </label>
@@ -218,7 +225,7 @@ export function MentorDeskPage() {
                   id="offer-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#111111] focus:border-[#111111] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -231,7 +238,7 @@ export function MentorDeskPage() {
               <div>
                 <label
                   htmlFor="offer-level"
-                  className="block text-xs font-medium text-[#111111]"
+                  className="block text-xs font-medium text-[var(--text-primary)]"
                 >
                   Skill Level
                 </label>
@@ -239,7 +246,7 @@ export function MentorDeskPage() {
                   id="offer-level"
                   value={level}
                   onChange={(e) => setLevel(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#111111] focus:border-[#111111] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
                 >
                   {SKILL_LEVELS.map((lvl) => (
                     <option key={lvl} value={lvl}>
@@ -254,7 +261,7 @@ export function MentorDeskPage() {
               <div>
                 <label
                   htmlFor="offer-duration"
-                  className="block text-xs font-medium text-[#111111]"
+                  className="block text-xs font-medium text-[var(--text-primary)]"
                 >
                   Duration
                 </label>
@@ -262,7 +269,7 @@ export function MentorDeskPage() {
                   id="offer-duration"
                   value={duration}
                   onChange={(e) => handleDurationChange(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm text-[#111111] focus:border-[#111111] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
                 >
                   {SESSION_DURATIONS.map((dur) => (
                     <option key={dur} value={dur}>
@@ -275,7 +282,7 @@ export function MentorDeskPage() {
               <div>
                 <label
                   htmlFor="offer-cost"
-                  className="block text-xs font-medium text-[#111111]"
+                  className="block text-xs font-medium text-[var(--text-primary)]"
                 >
                   Credit Cost (1–5)
                 </label>
@@ -286,10 +293,10 @@ export function MentorDeskPage() {
                   max={APP_CONFIG.MAX_CREDIT_COST}
                   value={creditCost}
                   onChange={(e) => setCreditCost(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#111111] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
                 />
                 {formErrors.creditCost && (
-                  <p className="mt-1 text-xs font-medium text-rose-600">
+                  <p className="mt-1 text-xs font-medium text-rose-500">
                     {formErrors.creditCost}
                   </p>
                 )}
@@ -299,7 +306,7 @@ export function MentorDeskPage() {
             <div>
               <label
                 htmlFor="offer-description"
-                className="block text-xs font-medium text-[#111111]"
+                className="block text-xs font-medium text-[var(--text-primary)]"
               >
                 Description
               </label>
@@ -309,17 +316,17 @@ export function MentorDeskPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe what learners will build or practice during this session..."
-                className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:border-[#111111] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
               />
               {formErrors.description && (
-                <p className="mt-1 text-xs font-medium text-rose-600">
+                <p className="mt-1 text-xs font-medium text-rose-500">
                   {formErrors.description}
                 </p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FB] p-4">
-              <label className="block text-xs font-medium text-[#111111]">
+            <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-secondary)] p-4">
+              <label className="block text-xs font-medium text-[var(--text-primary)]">
                 Available Future Time Slots
               </label>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -328,19 +335,19 @@ export function MentorDeskPage() {
                   value={slotDate}
                   onChange={(e) => setSlotDate(e.target.value)}
                   aria-label="Slot date"
-                  className="flex-1 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs text-[#111111]"
+                  className="flex-1 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3 py-2 text-xs text-[var(--text-primary)]"
                 />
                 <input
                   type="time"
                   value={slotTime}
                   onChange={(e) => setSlotTime(e.target.value)}
                   aria-label="Slot start time"
-                  className="rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs text-[#111111]"
+                  className="rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] px-3 py-2 text-xs text-[var(--text-primary)]"
                 />
                 <button
                   type="button"
                   onClick={handleAddSlot}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#262626]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 text-xs font-medium text-[var(--btn-primary-text)] transition hover:bg-[var(--btn-primary-hover)]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Slot</span>
@@ -352,15 +359,15 @@ export function MentorDeskPage() {
                   {slots.map((s) => (
                     <div
                       key={s.id}
-                      className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[var(--border-primary)] bg-[var(--surface-solid)] px-3 py-2 text-xs"
                     >
-                      <span className="font-medium text-[#111111]">
+                      <span className="font-medium text-[var(--text-primary)]">
                         {formatDate(s.startTime)} · {formatTimeRange(s.startTime, s.endTime)}
                       </span>
                       <button
                         type="button"
                         onClick={() => setSlots((prev) => prev.filter((item) => item.id !== s.id))}
-                        className="rounded-full p-1 text-[#6B7280] hover:bg-rose-50 hover:text-rose-600"
+                        className="rounded-full p-1 text-[var(--text-secondary)] hover:bg-rose-500/15 hover:text-rose-500"
                         aria-label="Remove slot"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -370,13 +377,13 @@ export function MentorDeskPage() {
                 </div>
               )}
               {formErrors.slots && (
-                <p className="mt-2 text-xs font-medium text-rose-600">{formErrors.slots}</p>
+                <p className="mt-2 text-xs font-medium text-rose-500">{formErrors.slots}</p>
               )}
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-full bg-[#111111] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#262626]"
+              className="w-full rounded-full bg-[var(--btn-primary-bg)] px-5 py-3 text-sm font-medium text-[var(--btn-primary-text)] transition hover:bg-[var(--btn-primary-hover)]"
             >
               Publish Skill Offer
             </button>
@@ -385,12 +392,15 @@ export function MentorDeskPage() {
 
         {/* Incoming Bookings & Published Offers */}
         <section className="space-y-6 lg:col-span-6">
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+          <div
+            className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+            style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
+          >
             <div className="mb-4">
-              <h2 className="text-lg font-semibold tracking-tight text-[#111111]">
+              <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
                 Incoming Bookings
               </h2>
-              <p className="text-xs text-[#6B7280]">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Sorted by session start time. Mark completed once the session starts to earn
                 credits.
               </p>
@@ -416,37 +426,38 @@ export function MentorDeskPage() {
                   return (
                     <div
                       key={booking.id}
-                      className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-4"
+                      className="rounded-xl border border-[var(--border-primary)] bg-[var(--surface-secondary)] p-4"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                          <span className="font-mono text-[11px] font-medium text-[#6B7280]">
+                          <span className="font-mono text-[11px] font-medium text-[var(--text-secondary)]">
                             {booking.id}
                           </span>
-                          <h3 className="text-sm font-semibold text-[#111111]">
+                          <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                             {offer?.title || 'Skill Session'}
                           </h3>
-                          <p className="text-xs text-[#6B7280]">
-                            Learner: <strong className="text-[#111111]">{learner?.name}</strong>
+                          <p className="text-xs text-[var(--text-secondary)]">
+                            Learner:{' '}
+                            <strong className="text-[var(--text-primary)]">{learner?.name}</strong>
                           </p>
                         </div>
                         <StatusBadge label={booking.status} />
                       </div>
 
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280]">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
                         <span>
                           {formatDate(booking.startTime)} ·{' '}
                           {formatTimeRange(booking.startTime, booking.endTime)}
                         </span>
-                        <span className="flex items-center gap-1 font-semibold text-[#6D28D9]">
+                        <span className="flex items-center gap-1 font-semibold text-[var(--accent)]">
                           <Coins className="h-3.5 w-3.5" />
                           {booking.credits} cr
                         </span>
                       </div>
 
                       {booking.status === SESSION_STATUS.BOOKED && (
-                        <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#E5E7EB] pt-3">
-                          <span className="text-[11px] text-[#6B7280]">
+                        <div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--border-primary)] pt-3">
+                          <span className="text-[11px] text-[var(--text-secondary)]">
                             {completionCheck.allowed
                               ? 'Session has started — ready to complete'
                               : 'Completable after scheduled start time'}
@@ -456,8 +467,8 @@ export function MentorDeskPage() {
                             onClick={() => completeSession(booking.id)}
                             className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
                               completionCheck.allowed
-                                ? 'bg-[#111111] text-white hover:bg-[#262626]'
-                                : 'border border-[#E5E7EB] bg-white text-[#111111] hover:bg-[#F5F6F8]'
+                                ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:bg-[var(--btn-primary-hover)]'
+                                : 'border border-[var(--border-primary)] bg-[var(--surface-solid)] text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
                             }`}
                           >
                             Complete Session
@@ -471,12 +482,15 @@ export function MentorDeskPage() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
-            <h2 className="text-base font-semibold tracking-tight text-[#111111]">
+          <div
+            className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+            style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
+          >
+            <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
               Your Published Offers ({mentorOffers.length})
             </h2>
             {mentorOffers.length === 0 ? (
-              <p className="mt-2 text-xs text-[#6B7280]">
+              <p className="mt-2 text-xs text-[var(--text-secondary)]">
                 You haven&apos;t created any skill offers yet. Use the form to publish your first
                 offer.
               </p>
@@ -487,17 +501,17 @@ export function MentorDeskPage() {
                   return (
                     <div
                       key={offer.id}
-                      className="flex items-center justify-between rounded-xl border border-[#E5E7EB] px-4 py-3 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[var(--border-primary)] bg-[var(--surface-secondary)] px-4 py-3 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-[#111111]">{offer.title}</p>
-                        <p className="text-[#6B7280]">
+                        <p className="font-semibold text-[var(--text-primary)]">{offer.title}</p>
+                        <p className="text-[var(--text-secondary)]">
                           {offer.category} · {offer.level} · {offer.duration} min
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-semibold text-[#6D28D9]">{offer.creditCost} cr</p>
-                        <p className="text-[#6B7280]">{openCount} open slots</p>
+                        <p className="font-semibold text-[var(--accent)]">{offer.creditCost} cr</p>
+                        <p className="text-[var(--text-secondary)]">{openCount} open slots</p>
                       </div>
                     </div>
                   );
