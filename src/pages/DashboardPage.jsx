@@ -45,7 +45,6 @@ export function DashboardPage() {
   const learnerStats = getLearnerStats(currentMember.id, sessions);
   const mentorStats = getMentorStats(currentMember.id, offers, sessions, transactions);
 
-  // Upcoming booked sessions for current member (learner)
   const upcomingSessions = sessions
     .filter(
       (s) => s.learnerId === currentMember.id && s.status === SESSION_STATUS.BOOKED
@@ -53,7 +52,6 @@ export function DashboardPage() {
     .sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime())
     .slice(0, 4);
 
-  // Recently completed sessions (either as learner or mentor)
   const recentlyCompleted = sessions
     .filter(
       (s) =>
@@ -67,7 +65,6 @@ export function DashboardPage() {
     )
     .slice(0, 4);
 
-  // Recommended skills: prioritize categories the learner has previously booked, exclude own offers
   const bookedCategories = new Set(
     sessions
       .filter((s) => s.learnerId === currentMember.id)
@@ -89,7 +86,6 @@ export function DashboardPage() {
     })
     .slice(0, 3);
 
-  // Popular mentors ranked by completed teaching sessions + average offer rating
   const popularMentors = [...members]
     .map((m) => {
       const mStats = getMentorStats(m.id, offers, sessions, transactions);
@@ -112,84 +108,53 @@ export function DashboardPage() {
     })
     .sort((a, b) => b.completedCount - a.completedCount || b.avgRating - a.avgRating);
 
-  // Recent transactions for current member
   const recentTransactions = transactions
     .filter((tx) => tx.memberId === currentMember.id)
     .slice(0, 5);
 
   const statCards = [
-    {
-      label: 'Available Credits',
-      value: currentBalance,
-      icon: Coins,
-      accent: 'bg-[#635BFF]/10 text-[#635BFF]',
-    },
-    {
-      label: 'Active Bookings',
-      value: learnerStats.activeBookings,
-      icon: CalendarCheck2,
-      accent: 'bg-sky-50 text-sky-600',
-    },
-    {
-      label: 'Completed Sessions',
-      value: learnerStats.completedSessions,
-      icon: CheckCircle2,
-      accent: 'bg-emerald-50 text-[#16A34A]',
-    },
-    {
-      label: 'Skills Offered',
-      value: mentorStats.totalOffers,
-      icon: Briefcase,
-      accent: 'bg-purple-50 text-[#8B5CF6]',
-    },
-    {
-      label: 'Total Credits Earned',
-      value: mentorStats.totalCreditsEarned,
-      icon: TrendingUp,
-      accent: 'bg-amber-50 text-[#F59E0B]',
-    },
-    {
-      label: 'Total Learning Sessions',
-      value: learnerStats.totalLearningSessions,
-      icon: BookOpen,
-      accent: 'bg-indigo-50 text-indigo-600',
-    },
+    { label: 'Available Credits', value: currentBalance, icon: Coins, highlight: true },
+    { label: 'Active Bookings', value: learnerStats.activeBookings, icon: CalendarCheck2 },
+    { label: 'Completed Sessions', value: learnerStats.completedSessions, icon: CheckCircle2 },
+    { label: 'Skills Offered', value: mentorStats.totalOffers, icon: Briefcase },
+    { label: 'Credits Earned', value: mentorStats.totalCreditsEarned, icon: TrendingUp },
+    { label: 'Learning Sessions', value: learnerStats.totalLearningSessions, icon: BookOpen },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Welcome Banner + Quick Actions */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E8ECF3] bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+      {/* Welcome Header */}
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           <Avatar member={currentMember} size="lg" />
           <div>
-            <h2 className="font-display text-xl font-bold text-[#172033]">
+            <h2 className="text-xl font-semibold tracking-tight text-[#111111]">
               Welcome back, {currentMember.name}
             </h2>
-            <p className="text-sm text-[#64748B]">{currentMember.role}</p>
+            <p className="text-sm text-[#6B7280]">{currentMember.role}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
           <Link
             to="/marketplace"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#635BFF] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#5249F5]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#262626]"
           >
             <Compass className="h-4 w-4" />
             <span>Book a Skill</span>
           </Link>
           <Link
             to="/mentor-desk"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E8ECF3] bg-white px-4 py-2.5 text-sm font-semibold text-[#172033] transition hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-medium text-[#111111] transition hover:bg-[#F8F9FB]"
           >
-            <PlusCircle className="h-4 w-4 text-[#635BFF]" />
+            <PlusCircle className="h-4 w-4" />
             <span>Create Offer</span>
           </Link>
           <Link
             to="/wallet"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E8ECF3] bg-white px-4 py-2.5 text-sm font-semibold text-[#172033] transition hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-medium text-[#111111] transition hover:bg-[#F8F9FB]"
           >
-            <Wallet className="h-4 w-4 text-[#64748B]" />
+            <Wallet className="h-4 w-4 text-[#6B7280]" />
             <span>Wallet</span>
           </Link>
         </div>
@@ -202,15 +167,18 @@ export function DashboardPage() {
           return (
             <div
               key={card.label}
-              className="rounded-2xl border border-[#E8ECF3] bg-white p-4 shadow-xs"
+              className="rounded-2xl border border-[#E5E7EB] bg-white p-5 transition hover:border-[#111111]/25"
             >
-              <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.accent}`}>
-                <Icon className="h-4.5 w-4.5" />
+              <div className="flex items-center justify-between">
+                <Icon
+                  className={`h-4 w-4 ${card.highlight ? 'text-[#6D28D9]' : 'text-[#6B7280]'}`}
+                  strokeWidth={1.75}
+                />
               </div>
-              <p className="mt-3 font-display text-2xl font-extrabold text-[#172033]">
+              <p className="mt-4 text-3xl font-normal tracking-tight text-[#111111]">
                 {card.value}
               </p>
-              <p className="mt-0.5 text-xs font-medium text-[#64748B]">{card.label}</p>
+              <p className="mt-1 text-xs font-medium text-[#6B7280]">{card.label}</p>
             </div>
           );
         })}
@@ -219,14 +187,14 @@ export function DashboardPage() {
       {/* Main Grid */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Upcoming Sessions */}
-        <section className="rounded-2xl border border-[#E8ECF3] bg-white p-5 shadow-xs lg:col-span-7">
+        <section className="rounded-2xl border border-[#E5E7EB] bg-white p-6 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-display text-base font-bold text-[#172033]">
+            <h3 className="text-base font-semibold tracking-tight text-[#111111]">
               Upcoming Learning Sessions
             </h3>
             <Link
               to="/sessions"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#635BFF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#111111] hover:underline"
             >
               <span>Manage all</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -241,7 +209,7 @@ export function DashboardPage() {
               action={
                 <Link
                   to="/marketplace"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#635BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5249F5]"
+                  className="inline-flex items-center rounded-full bg-[#111111] px-5 py-2 text-xs font-medium text-white hover:bg-[#262626]"
                 >
                   Explore Marketplace
                 </Link>
@@ -255,22 +223,22 @@ export function DashboardPage() {
                 return (
                   <div
                     key={session.id}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-[#E8ECF3] bg-[#F8FAFC] p-3.5 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-3.5 sm:flex-row sm:items-center"
                   >
                     <div className="flex items-center gap-3">
                       <Avatar member={mentor} size="sm" />
                       <div>
-                        <p className="text-sm font-semibold text-[#172033]">
+                        <p className="text-sm font-semibold text-[#111111]">
                           {offer?.title || 'Skill Session'}
                         </p>
-                        <p className="text-xs text-[#64748B]">
+                        <p className="text-xs text-[#6B7280]">
                           with {mentor?.name} · {formatDate(session.startTime)}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between gap-3 sm:justify-end">
-                      <span className="flex items-center gap-1 text-xs font-medium text-[#172033]">
-                        <Clock className="h-3.5 w-3.5 text-[#64748B]" />
+                      <span className="flex items-center gap-1 text-xs font-medium text-[#111111]">
+                        <Clock className="h-3.5 w-3.5 text-[#6B7280]" />
                         {formatTimeRange(session.startTime, session.endTime)}
                       </span>
                       <StatusBadge label={session.status} />
@@ -283,14 +251,14 @@ export function DashboardPage() {
         </section>
 
         {/* Recent Transactions */}
-        <section className="rounded-2xl border border-[#E8ECF3] bg-white p-5 shadow-xs lg:col-span-5">
+        <section className="rounded-2xl border border-[#E5E7EB] bg-white p-6 lg:col-span-5">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-display text-base font-bold text-[#172033]">
+            <h3 className="text-base font-semibold tracking-tight text-[#111111]">
               Recent Transactions
             </h3>
             <Link
               to="/wallet"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#635BFF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#111111] hover:underline"
             >
               <span>Full ledger</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -310,23 +278,23 @@ export function DashboardPage() {
                 return (
                   <div
                     key={tx.id}
-                    className="flex items-center justify-between rounded-xl border border-[#E8ECF3] px-3.5 py-2.5"
+                    className="flex items-center justify-between rounded-xl border border-[#E5E7EB] px-3.5 py-2.5"
                   >
                     <div className="min-w-0 pr-3">
-                      <p className="truncate text-sm font-medium text-[#172033]">
+                      <p className="truncate text-sm font-medium text-[#111111]">
                         {tx.description}
                       </p>
-                      <p className="text-[11px] text-[#64748B]">
+                      <p className="text-[11px] text-[#6B7280]">
                         {formatDateTime(tx.createdAt)} · <span className="capitalize">{tx.type}</span>
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 text-sm font-bold ${
+                      className={`shrink-0 text-sm font-semibold ${
                         isPositive
-                          ? 'text-[#16A34A]'
+                          ? 'text-emerald-600'
                           : tx.amount < 0
-                          ? 'text-[#EF4444]'
-                          : 'text-[#64748B]'
+                          ? 'text-rose-600'
+                          : 'text-[#6B7280]'
                       }`}
                     >
                       {formatSignedCredits(tx.amount)} cr
@@ -339,21 +307,21 @@ export function DashboardPage() {
         </section>
 
         {/* Recommended Skills */}
-        <section className="rounded-2xl border border-[#E8ECF3] bg-white p-5 shadow-xs lg:col-span-7">
+        <section className="rounded-2xl border border-[#E5E7EB] bg-white p-6 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="font-display text-base font-bold text-[#172033]">
+              <h3 className="text-base font-semibold tracking-tight text-[#111111]">
                 Recommended Skills
               </h3>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#6B7280]">
                 {bookedCategories.size > 0
-                  ? 'Tailored from your booked categories and top ratings'
+                  ? 'Based on your booked categories and peer ratings'
                   : 'Top-rated skills available to book right now'}
               </p>
             </div>
             <Link
               to="/marketplace"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#635BFF] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#111111] hover:underline"
             >
               <span>Browse all</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -375,21 +343,21 @@ export function DashboardPage() {
                   <Link
                     key={offer.id}
                     to="/marketplace"
-                    className="rounded-xl border border-[#E8ECF3] bg-[#F8FAFC] p-3.5 transition hover:border-[#635BFF]/40 hover:bg-white"
+                    className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-4 transition hover:border-[#111111]/30 hover:bg-white"
                   >
-                    <span className="text-[11px] font-semibold text-[#635BFF]">
+                    <span className="text-[11px] font-medium text-[#6B7280]">
                       {offer.category}
                     </span>
-                    <h4 className="mt-1 line-clamp-1 text-sm font-bold text-[#172033]">
+                    <h4 className="mt-1 line-clamp-1 text-sm font-semibold text-[#111111]">
                       {offer.title}
                     </h4>
-                    <p className="mt-1 text-xs text-[#64748B]">by {mentor?.name}</p>
+                    <p className="mt-1 text-xs text-[#6B7280]">by {mentor?.name}</p>
                     <div className="mt-3 flex items-center justify-between text-xs">
-                      <span className="flex items-center gap-1 font-semibold text-[#172033]">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      <span className="flex items-center gap-1 font-medium text-[#111111]">
+                        <Star className="h-3.5 w-3.5 fill-[#111111] text-[#111111]" />
                         {ratingCount > 0 ? averageRating : 'New'}
                       </span>
-                      <span className="font-bold text-[#635BFF]">{offer.creditCost} cr</span>
+                      <span className="font-semibold text-[#6D28D9]">{offer.creditCost} cr</span>
                     </div>
                   </Link>
                 );
@@ -400,10 +368,10 @@ export function DashboardPage() {
 
         {/* Popular Mentors & Recently Completed */}
         <section className="space-y-6 lg:col-span-5">
-          <div className="rounded-2xl border border-[#E8ECF3] bg-white p-5 shadow-xs">
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
             <div className="mb-3 flex items-center gap-2">
-              <Award className="h-4.5 w-4.5 text-[#635BFF]" />
-              <h3 className="font-display text-base font-bold text-[#172033]">
+              <Award className="h-4 w-4 text-[#111111]" />
+              <h3 className="text-base font-semibold tracking-tight text-[#111111]">
                 Popular Mentors
               </h3>
             </div>
@@ -411,21 +379,21 @@ export function DashboardPage() {
               {popularMentors.map((item) => (
                 <div
                   key={item.member.id}
-                  className="flex items-center justify-between rounded-xl bg-[#F8FAFC] px-3 py-2"
+                  className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] px-3.5 py-2.5"
                 >
                   <div className="flex items-center gap-2.5">
                     <Avatar member={item.member} size="sm" />
                     <div>
-                      <p className="text-sm font-semibold text-[#172033]">
+                      <p className="text-sm font-semibold text-[#111111]">
                         {item.member.name}
                       </p>
-                      <p className="text-[11px] text-[#64748B]">
+                      <p className="text-[11px] text-[#6B7280]">
                         {item.offersCount} offers · {item.completedCount} taught
                       </p>
                     </div>
                   </div>
-                  <span className="flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-xs font-semibold text-[#172033] shadow-2xs">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  <span className="flex items-center gap-1 rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-xs font-medium text-[#111111]">
+                    <Star className="h-3 w-3 fill-[#111111] text-[#111111]" />
                     {item.avgRating || '—'}
                   </span>
                 </div>
@@ -433,12 +401,12 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#E8ECF3] bg-white p-5 shadow-xs">
-            <h3 className="mb-3 font-display text-base font-bold text-[#172033]">
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+            <h3 className="mb-3 text-base font-semibold tracking-tight text-[#111111]">
               Recently Completed
             </h3>
             {recentlyCompleted.length === 0 ? (
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#6B7280]">
                 No completed sessions yet. Completed learning or teaching sessions will appear here.
               </p>
             ) : (
@@ -448,9 +416,9 @@ export function DashboardPage() {
                   return (
                     <div
                       key={s.id}
-                      className="flex items-center justify-between rounded-xl border border-[#E8ECF3] px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#E5E7EB] px-3.5 py-2 text-xs"
                     >
-                      <span className="font-medium text-[#172033]">
+                      <span className="font-medium text-[#111111]">
                         {offer?.title || 'Skill Session'}
                       </span>
                       <StatusBadge label="Completed" />

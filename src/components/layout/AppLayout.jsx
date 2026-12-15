@@ -6,7 +6,7 @@ import {
   LayoutDashboard,
   Menu,
   RotateCcw,
-  Sparkles,
+  Star,
   Wallet,
   X,
 } from 'lucide-react';
@@ -19,9 +19,9 @@ import { MemberSwitcher } from './MemberSwitcher';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
-  { to: '/marketplace', label: 'Skill Marketplace', icon: Compass },
+  { to: '/marketplace', label: 'Marketplace', icon: Compass },
   { to: '/sessions', label: 'My Sessions', icon: CalendarCheck2 },
-  { to: '/wallet', label: 'Credit Wallet', icon: Wallet },
+  { to: '/wallet', label: 'Wallet', icon: Wallet },
   { to: '/mentor-desk', label: 'Mentor Desk', icon: Briefcase },
 ];
 
@@ -35,24 +35,17 @@ export function AppLayout() {
   const pageTitle = currentNav ? currentNav.label : 'SkillSwap';
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-white px-4 py-5">
+    <div className="flex h-full flex-col justify-between bg-white px-4 py-6">
       <div>
         <Link
           to="/"
-          className="flex items-center gap-2.5 px-2 pb-6"
+          className="flex items-center gap-2.5 px-2.5 pb-7"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#635BFF] to-[#8B5CF6] text-white shadow-sm">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="block font-display text-lg font-bold tracking-tight text-[#172033]">
-              {APP_CONFIG.APP_NAME}
-            </span>
-            <span className="block text-[11px] font-medium text-[#64748B]">
-              Peer Skill Exchange
-            </span>
-          </div>
+          <Star className="h-5 w-5 text-[#111111]" strokeWidth={1.75} />
+          <span className="text-[18px] font-semibold tracking-tight text-[#111111]">
+            {APP_CONFIG.APP_NAME}
+          </span>
         </Link>
 
         <nav className="space-y-1" aria-label="Main navigation">
@@ -64,14 +57,14 @@ export function AppLayout() {
                 to={item.to}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition ${
                     isActive
-                      ? 'bg-[#635BFF]/10 text-[#635BFF] font-semibold'
-                      : 'text-[#64748B] hover:bg-slate-50 hover:text-[#172033]'
+                      ? 'bg-[#F5F6F8] font-semibold text-[#111111]'
+                      : 'font-medium text-[#6B7280] hover:bg-[#F8F9FB] hover:text-[#111111]'
                   }`
                 }
               >
-                <Icon className="h-4.5 w-4.5 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{item.label}</span>
               </NavLink>
             );
@@ -79,37 +72,39 @@ export function AppLayout() {
         </nav>
       </div>
 
-      <div className="space-y-2 border-t border-[#E8ECF3] pt-4">
+      <div className="space-y-2 border-t border-[#E5E7EB] pt-4">
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-[#64748B] transition hover:bg-slate-50 hover:text-[#172033]"
+          className="flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-[#6B7280] transition hover:bg-[#F8F9FB] hover:text-[#111111]"
         >
-          <Home className="h-4 w-4 shrink-0" />
+          <Home className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>Landing Page</span>
         </Link>
 
         <button
           type="button"
           onClick={() => setResetConfirmOpen(true)}
-          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-left text-sm font-medium text-[#64748B] transition hover:bg-rose-50 hover:text-[#EF4444]"
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-left text-sm font-medium text-[#6B7280] transition hover:bg-rose-50 hover:text-rose-600"
         >
-          <RotateCcw className="h-4 w-4 shrink-0" />
+          <RotateCcw className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>Reset Demo Data</span>
         </button>
 
-        <div className="rounded-xl bg-[#F8FAFC] px-3.5 py-2.5 text-xs text-[#64748B]">
-          <span className="block font-medium text-[#172033]">Roll No: {APP_CONFIG.STUDENT_ROLL_NUMBER}</span>
-          <span className="mt-0.5 block text-[11px]">No login required · LocalStorage</span>
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] px-3.5 py-2.5 text-xs text-[#6B7280]">
+          <span className="block font-medium text-[#111111]">
+            Roll No: {APP_CONFIG.STUDENT_ROLL_NUMBER}
+          </span>
+          <span className="mt-0.5 block text-[11px]">LocalStorage Persistence</span>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#172033]">
+    <div className="flex min-h-screen bg-white text-[#111111]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[#E8ECF3] bg-white lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-[#E5E7EB] bg-white lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{sidebarContent}</div>
       </aside>
 
@@ -117,14 +112,14 @@ export function AppLayout() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            className="animate-fade-in-overlay fixed inset-0 bg-black/30 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-[#E8ECF3] bg-white shadow-2xl">
+          <div className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-[#E5E7EB] bg-white shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="absolute right-3 top-4 rounded-lg p-1.5 text-[#64748B] hover:bg-slate-100"
+              className="absolute right-3 top-5 rounded-full p-1.5 text-[#6B7280] hover:bg-[#F5F6F8] hover:text-[#111111]"
               aria-label="Close navigation menu"
             >
               <X className="h-5 w-5" />
@@ -135,18 +130,18 @@ export function AppLayout() {
       )}
 
       {/* Main Content Column */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E8ECF3] bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+      <div className="flex min-w-0 flex-1 flex-col bg-[#F8F9FB]">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E5E7EB] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-xl border border-[#E8ECF3] p-2 text-[#172033] hover:bg-slate-50 lg:hidden"
+              className="rounded-full border border-[#E5E7EB] p-2 text-[#111111] transition hover:bg-[#F8F9FB] lg:hidden"
               aria-label="Open navigation menu"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4.5 w-4.5" />
             </button>
-            <h1 className="font-display text-lg font-bold tracking-tight text-[#172033] sm:text-xl">
+            <h1 className="text-lg font-semibold tracking-tight text-[#111111] sm:text-xl">
               {pageTitle}
             </h1>
           </div>
@@ -156,7 +151,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
           <Outlet />
         </main>
       </div>

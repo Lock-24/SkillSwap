@@ -7,12 +7,11 @@ export function Avatar({ member, size = 'md', className = '' }) {
     xl: 'h-14 w-14 text-lg',
   };
 
-  const gradient = member?.avatarBg || 'from-[#635BFF] to-[#8B5CF6]';
   const initials = member?.avatarInitials || member?.name?.slice(0, 2)?.toUpperCase() || 'SS';
 
   return (
     <div
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${gradient} font-semibold text-white shadow-sm ring-2 ring-white ${sizes[size]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F5F6F8] font-semibold text-[#111111] ${sizes[size]} ${className}`}
       aria-label={member?.name || 'Member avatar'}
     >
       {initials}
