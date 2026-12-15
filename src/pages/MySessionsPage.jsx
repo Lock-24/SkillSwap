@@ -76,7 +76,7 @@ export function MySessionsPage() {
     <div className="space-y-6">
       {/* Segmented Tabs */}
       <div
-        className="inline-flex flex-wrap gap-1.5 rounded-full border border-[var(--border-primary)] p-1.5 backdrop-blur-md"
+        className="inline-flex flex-wrap gap-1.5 rounded-full border border-[var(--border-primary)] p-1.5"
         style={{ backgroundColor: 'var(--surface-primary)' }}
       >
         {TABS.map((tab) => {
@@ -153,7 +153,7 @@ export function MySessionsPage() {
             return (
               <div
                 key={session.id}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6"
                 style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <div>

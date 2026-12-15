@@ -280,7 +280,7 @@ export function LandingPage() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-[var(--border-primary)] p-6 text-center backdrop-blur-md"
+                className="rounded-2xl border border-[var(--border-primary)] p-6 text-center"
                 style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <p className="text-3xl font-normal tracking-tight text-[var(--text-primary)] sm:text-4xl">
@@ -322,7 +322,7 @@ export function LandingPage() {
               <Link
                 key={cat.name}
                 to={`/marketplace?category=${encodeURIComponent(cat.name)}`}
-                className="group rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
+                className="group rounded-2xl border border-[var(--border-primary)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
                 style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-primary)] bg-[var(--surface-secondary)] text-[var(--text-primary)] transition group-hover:bg-[var(--btn-primary-bg)] group-hover:text-[var(--btn-primary-text)]">
@@ -356,7 +356,7 @@ export function LandingPage() {
             {HOW_IT_WORKS_STEPS.map((step) => (
               <div
                 key={step.number}
-                className="rounded-3xl border border-[var(--border-primary)] p-8 backdrop-blur-md"
+                className="rounded-3xl border border-[var(--border-primary)] p-8"
                 style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <span className="block text-5xl font-normal tracking-tight text-[var(--text-muted)] opacity-50">
@@ -404,7 +404,7 @@ export function LandingPage() {
               <Link
                 key={offer.id}
                 to="/marketplace"
-                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
                 style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <div>

@@ -50,7 +50,7 @@ export function WalletPage() {
       {/* Balance Hero + Summary Cards */}
       <div className="grid gap-5 lg:grid-cols-12">
         <div
-          className="flex flex-col justify-between rounded-3xl border border-[var(--border-strong)] p-6 backdrop-blur-md lg:col-span-5"
+          className="flex flex-col justify-between rounded-3xl border border-[var(--border-strong)] p-6 lg:col-span-5"
           style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
         >
           <div>
@@ -96,7 +96,7 @@ export function WalletPage() {
             return (
               <div
                 key={card.label}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-5 backdrop-blur-md"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-5"
                 style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <Icon className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.75} />
@@ -116,7 +116,7 @@ export function WalletPage() {
 
       {/* Transaction Ledger */}
       <div
-        className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+        className="rounded-2xl border border-[var(--border-primary)] p-6"
         style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
       >
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-primary)] pb-4 sm:flex-row sm:items-center">

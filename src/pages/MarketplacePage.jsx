@@ -91,7 +91,7 @@ export function MarketplacePage() {
     <div className="space-y-6">
       {/* Compact Filter Bar */}
       <div
-        className="rounded-2xl border border-[var(--border-primary)] p-4 backdrop-blur-md sm:p-5"
+        className="rounded-2xl border border-[var(--border-primary)] p-4 sm:p-5"
         style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
       >
         <div className="grid gap-3 md:grid-cols-12">
@@ -213,7 +213,7 @@ export function MarketplacePage() {
                     setActiveOfferId(offer.id);
                   }
                 }}
-                className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
+                className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border-primary)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--border-strong)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30"
                 style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
               >
                 <div>

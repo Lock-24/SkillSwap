@@ -125,7 +125,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       {/* Welcome Header */}
       <div
-        className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md sm:flex-row sm:items-center"
+        className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-primary)] p-6 sm:flex-row sm:items-center"
         style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
       >
         <div className="flex items-center gap-4">
@@ -170,7 +170,7 @@ export function DashboardPage() {
           return (
             <div
               key={card.label}
-              className="rounded-2xl border border-[var(--border-primary)] p-5 backdrop-blur-md transition hover:border-[var(--border-strong)]"
+              className="rounded-2xl border border-[var(--border-primary)] p-5 transition hover:border-[var(--border-strong)]"
               style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
             >
               <div className="flex items-center justify-between">
@@ -196,7 +196,7 @@ export function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Upcoming Sessions */}
         <section
-          className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md lg:col-span-7"
+          className="rounded-2xl border border-[var(--border-primary)] p-6 lg:col-span-7"
           style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
         >
           <div className="mb-4 flex items-center justify-between">
@@ -263,7 +263,7 @@ export function DashboardPage() {
 
         {/* Recent Transactions */}
         <section
-          className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md lg:col-span-5"
+          className="rounded-2xl border border-[var(--border-primary)] p-6 lg:col-span-5"
           style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
         >
           <div className="mb-4 flex items-center justify-between">
@@ -322,7 +322,7 @@ export function DashboardPage() {
 
         {/* Recommended Skills */}
         <section
-          className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md lg:col-span-7"
+          className="rounded-2xl border border-[var(--border-primary)] p-6 lg:col-span-7"
           style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
         >
           <div className="mb-4 flex items-center justify-between">
@@ -388,7 +388,7 @@ export function DashboardPage() {
         {/* Popular Mentors & Recently Completed */}
         <section className="space-y-6 lg:col-span-5">
           <div
-            className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+            className="rounded-2xl border border-[var(--border-primary)] p-6"
             style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
           >
             <div className="mb-3 flex items-center gap-2">
@@ -424,7 +424,7 @@ export function DashboardPage() {
           </div>
 
           <div
-            className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+            className="rounded-2xl border border-[var(--border-primary)] p-6"
             style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
           >
             <h3 className="mb-3 text-base font-semibold tracking-tight text-[var(--text-primary)]">

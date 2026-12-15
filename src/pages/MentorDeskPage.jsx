@@ -162,7 +162,7 @@ export function MentorDeskPage() {
           return (
             <div
               key={item.label}
-              className="rounded-2xl border border-[var(--border-primary)] p-5 backdrop-blur-md"
+              className="rounded-2xl border border-[var(--border-primary)] p-5"
               style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
             >
               <Icon className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.75} />
@@ -180,7 +180,7 @@ export function MentorDeskPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Create Skill Offer */}
         <section
-          className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md lg:col-span-6"
+          className="rounded-2xl border border-[var(--border-primary)] p-6 lg:col-span-6"
           style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
         >
           <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
@@ -393,7 +393,7 @@ export function MentorDeskPage() {
         {/* Incoming Bookings & Published Offers */}
         <section className="space-y-6 lg:col-span-6">
           <div
-            className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+            className="rounded-2xl border border-[var(--border-primary)] p-6"
             style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
           >
             <div className="mb-4">
@@ -483,7 +483,7 @@ export function MentorDeskPage() {
           </div>
 
           <div
-            className="rounded-2xl border border-[var(--border-primary)] p-6 backdrop-blur-md"
+            className="rounded-2xl border border-[var(--border-primary)] p-6"
             style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
           >
             <h2 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">

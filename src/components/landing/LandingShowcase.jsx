@@ -100,7 +100,7 @@ export function LandingShowcase() {
       {/* Segmented Tab Bar */}
       <div className="mb-5 flex justify-center">
         <div
-          className="hidden items-center rounded-full border border-[var(--border-primary)] p-1.5 backdrop-blur-md sm:inline-flex"
+          className="hidden items-center rounded-full border border-[var(--border-primary)] p-1.5 sm:inline-flex"
           style={{ backgroundColor: 'var(--surface-primary)' }}
           role="tablist"
           aria-label="SkillSwap product preview tabs"
@@ -133,7 +133,7 @@ export function LandingShowcase() {
         </div>
 
         <div
-          className="grid w-full grid-cols-2 gap-2 rounded-2xl border border-[var(--border-primary)] p-2 backdrop-blur-md sm:hidden"
+          className="grid w-full grid-cols-2 gap-2 rounded-2xl border border-[var(--border-primary)] p-2 sm:hidden"
           style={{ backgroundColor: 'var(--surface-primary)' }}
           role="tablist"
           aria-label="SkillSwap product preview tabs"
@@ -164,7 +164,7 @@ export function LandingShowcase() {
 
       {/* Showcase Container */}
       <div
-        className="relative overflow-hidden rounded-3xl border border-[var(--border-primary)] p-4 backdrop-blur-md sm:p-8 md:h-[500px]"
+        className="relative overflow-hidden rounded-3xl border border-[var(--border-primary)] p-4 sm:p-8 md:h-[500px]"
         style={{ backgroundColor: 'var(--surface-primary)', boxShadow: 'var(--shadow-card)' }}
       >
         <div className="mb-5 flex items-center justify-between border-b border-[var(--border-primary)] pb-3.5">
