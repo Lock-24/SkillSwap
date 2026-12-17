@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { bookSession } from '../services/bookingService';
 import { createOffer } from '../services/offerService';
 import { cancelSession, completeSession, rateSession } from '../services/sessionService';
@@ -9,10 +9,12 @@ const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
   const [state, setState] = useState(() => loadState());
+  const stateRef = useRef(state);
   const [toasts, setToasts] = useState([]);
 
-  // Persist every state change immediately to LocalStorage
+  // Keep ref and LocalStorage synchronized with every state update
   useEffect(() => {
+    stateRef.current = state;
     saveState(state);
   }, [state]);
 
@@ -45,26 +47,32 @@ export function AppProvider({ children }) {
 
   const switchMember = useCallback(
     (memberId) => {
-      const target = state.members.find((m) => m.id === memberId);
+      const latest = stateRef.current;
+      const target = latest.members.find((m) => m.id === memberId);
       if (!target) return;
-      setState((prev) => ({
-        ...prev,
+      const nextState = {
+        ...latest,
         currentMemberId: memberId,
-      }));
+      };
+      stateRef.current = nextState;
+      setState(nextState);
       addToast(`Switched active profile to ${target.name}`, 'info');
     },
-    [state.members, addToast]
+    [addToast]
   );
 
   const handleBookSession = useCallback(
     ({ offerId, slotId }) => {
-      const result = bookSession(state, {
+      const latest = stateRef.current;
+      const activeMemberId = latest.currentMemberId || latest.members[0]?.id;
+      const result = bookSession(latest, {
         offerId,
         slotId,
-        learnerId: currentMember.id,
+        learnerId: activeMemberId,
         referenceTime: new Date(),
       });
       if (result.success) {
+        stateRef.current = result.nextState;
         setState(result.nextState);
         addToast(result.message, 'success');
       } else {
@@ -72,17 +80,20 @@ export function AppProvider({ children }) {
       }
       return result;
     },
-    [state, currentMember.id, addToast]
+    [addToast]
   );
 
   const handleCancelSession = useCallback(
     (sessionId) => {
-      const result = cancelSession(state, {
+      const latest = stateRef.current;
+      const activeMemberId = latest.currentMemberId || latest.members[0]?.id;
+      const result = cancelSession(latest, {
         sessionId,
-        learnerId: currentMember.id,
+        learnerId: activeMemberId,
         referenceTime: new Date(),
       });
       if (result.success) {
+        stateRef.current = result.nextState;
         setState(result.nextState);
         addToast(result.message, 'success');
       } else {
@@ -90,17 +101,20 @@ export function AppProvider({ children }) {
       }
       return result;
     },
-    [state, currentMember.id, addToast]
+    [addToast]
   );
 
   const handleCompleteSession = useCallback(
     (sessionId) => {
-      const result = completeSession(state, {
+      const latest = stateRef.current;
+      const activeMemberId = latest.currentMemberId || latest.members[0]?.id;
+      const result = completeSession(latest, {
         sessionId,
-        mentorId: currentMember.id,
+        mentorId: activeMemberId,
         referenceTime: new Date(),
       });
       if (result.success) {
+        stateRef.current = result.nextState;
         setState(result.nextState);
         addToast(result.message, 'success');
       } else {
@@ -108,17 +122,20 @@ export function AppProvider({ children }) {
       }
       return result;
     },
-    [state, currentMember.id, addToast]
+    [addToast]
   );
 
   const handleRateSession = useCallback(
     ({ sessionId, stars }) => {
-      const result = rateSession(state, {
+      const latest = stateRef.current;
+      const activeMemberId = latest.currentMemberId || latest.members[0]?.id;
+      const result = rateSession(latest, {
         sessionId,
-        raterId: currentMember.id,
+        raterId: activeMemberId,
         stars,
       });
       if (result.success) {
+        stateRef.current = result.nextState;
         setState(result.nextState);
         addToast(result.message, 'success');
       } else {
@@ -126,16 +143,19 @@ export function AppProvider({ children }) {
       }
       return result;
     },
-    [state, currentMember.id, addToast]
+    [addToast]
   );
 
   const handleCreateOffer = useCallback(
     (input) => {
-      const result = createOffer(state, {
-        mentorId: currentMember.id,
+      const latest = stateRef.current;
+      const activeMemberId = latest.currentMemberId || latest.members[0]?.id;
+      const result = createOffer(latest, {
+        mentorId: activeMemberId,
         input,
       });
       if (result.success) {
+        stateRef.current = result.nextState;
         setState(result.nextState);
         addToast(result.message, 'success');
       } else {
@@ -143,11 +163,12 @@ export function AppProvider({ children }) {
       }
       return result;
     },
-    [state, currentMember.id, addToast]
+    [addToast]
   );
 
   const handleResetDemo = useCallback(() => {
     const fresh = resetState();
+    stateRef.current = fresh;
     setState(fresh);
     addToast('Demo data has been reset to initial state.', 'info');
   }, [addToast]);
